@@ -1,6 +1,6 @@
 <template>
   <view class="xi-nav-wrap" :style="{ paddingTop: statusBarHeight + 'px' }">
-    <view class="xi-nav-inner">
+    <view class="xi-nav-inner" :style="navInnerStyle">
       <view class="xi-nav-left">
         <view v-if="showBack" class="xi-nav-btn" @tap="onBack">
           <text class="xi-nav-arrow">‹</text>
@@ -19,7 +19,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 
 const props = defineProps({
   title: { type: String, default: '' },
@@ -30,13 +30,39 @@ const props = defineProps({
 
 const emit = defineEmits(['back'])
 const statusBarHeight = ref(0)
+const capsuleRightPadding = ref(0)
+const navHeightPx = ref(46)
 
 try {
   const info = uni.getSystemInfoSync()
   statusBarHeight.value = Number(info?.statusBarHeight || 0)
+  // #ifdef MP-WEIXIN
+  if (typeof uni.getMenuButtonBoundingClientRect === 'function') {
+    const rect = uni.getMenuButtonBoundingClientRect()
+    const winW = Number(info?.windowWidth || 375)
+    if (rect && rect.width > 0) {
+      capsuleRightPadding.value = Math.max(0, Math.ceil(winW - rect.left + 8))
+      const barH = (rect.top - statusBarHeight.value) * 2 + rect.height
+      if (barH >= 36 && barH <= 64) {
+        navHeightPx.value = Math.ceil(barH)
+      }
+    }
+  }
+  // #endif
 } catch {
   statusBarHeight.value = 0
 }
+
+const navInnerStyle = computed(() => {
+  const style = {}
+  // #ifdef MP-WEIXIN
+  if (capsuleRightPadding.value > 0) {
+    style.paddingRight = capsuleRightPadding.value + 'px'
+    style.height = navHeightPx.value + 'px'
+  }
+  // #endif
+  return style
+})
 
 function onBack() {
   emit('back')
