@@ -1,0 +1,298 @@
+/* Xi-Mail Linear 风格多主题设计系统（7 套强调色 × 亮/暗模式，兼容小程序与 H5） */
+
+page,
+.xi-root {
+  --xi-primary: #6366f1;
+  --xi-primary-dark: #4f46e5;
+  --xi-primary-soft: #eef2ff;
+  --xi-primary-border: rgba(99, 102, 241, 0.25);
+  --xi-gradient: linear-gradient(135deg, #6366f1, #4f46e5);
+  --xi-bg: #fafaf8;
+  --xi-surface: #ffffff;
+  --xi-surface-2: #f4f4f0;
+  --xi-border: #e5e7eb;
+  --xi-border-light: #f0f1f4;
+  --xi-text: #18181b;
+  --xi-text-2: #525866;
+  --xi-text-3: #848b98;
+  --xi-danger: #ef4444;
+  --xi-danger-soft: #fef2f2;
+  --xi-success: #10b981;
+  --xi-success-soft: #ecfdf5;
+  --xi-warning: #f59e0b;
+  --xi-warning-soft: #fffbeb;
+  --xi-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  --xi-shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.12);
+  --xi-chart-1: #6366f1;
+  --xi-chart-2: #8b5cf6;
+  --xi-chart-3: #0ea5e9;
+  --xi-chart-4: #10b981;
+  --xi-chart-5: #f59e0b;
+  --xi-chart-6: #f43f5e;
+  background-color: var(--xi-bg);
+  color: var(--xi-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', 'Segoe UI', sans-serif;
+  font-size: 28rpx;
+  line-height: 1.5;
+  box-sizing: border-box;
+}
+
+.xi-theme-indigo {
+  --xi-primary: #6366f1;
+  --xi-primary-dark: #4f46e5;
+  --xi-primary-soft: #eef2ff;
+  --xi-primary-border: rgba(99, 102, 241, 0.28);
+  --xi-gradient: linear-gradient(135deg, #6366f1, #4f46e5);
+}
+
+.xi-theme-jade {
+  --xi-primary: #3d8b84;
+  --xi-primary-dark: #2d726c;
+  --xi-primary-soft: #e8f4f3;
+  --xi-primary-border: rgba(61, 139, 132, 0.28);
+  --xi-gradient: linear-gradient(135deg, #3d8b84, #2d726c);
+}
+
+.xi-theme-sky {
+  --xi-primary: #0ea5e9;
+  --xi-primary-dark: #0284c7;
+  --xi-primary-soft: #f0f9ff;
+  --xi-primary-border: rgba(14, 165, 233, 0.28);
+  --xi-gradient: linear-gradient(135deg, #0ea5e9, #0284c7);
+}
+
+.xi-theme-emerald {
+  --xi-primary: #10b981;
+  --xi-primary-dark: #059669;
+  --xi-primary-soft: #ecfdf5;
+  --xi-primary-border: rgba(16, 185, 129, 0.28);
+  --xi-gradient: linear-gradient(135deg, #10b981, #059669);
+}
+
+.xi-theme-amber {
+  --xi-primary: #f59e0b;
+  --xi-primary-dark: #d97706;
+  --xi-primary-soft: #fffbeb;
+  --xi-primary-border: rgba(245, 158, 11, 0.30);
+  --xi-gradient: linear-gradient(135deg, #f59e0b, #d97706);
+}
+
+.xi-theme-rose {
+  --xi-primary: #f43f5e;
+  --xi-primary-dark: #e11d48;
+  --xi-primary-soft: #fff1f2;
+  --xi-primary-border: rgba(244, 63, 94, 0.28);
+  --xi-gradient: linear-gradient(135deg, #f43f5e, #e11d48);
+}
+
+.xi-theme-purple {
+  --xi-primary: #a855f7;
+  --xi-primary-dark: #9333ea;
+  --xi-primary-soft: #faf5ff;
+  --xi-primary-border: rgba(168, 85, 247, 0.28);
+  --xi-gradient: linear-gradient(135deg, #a855f7, #9333ea);
+}
+
+.xi-dark {
+  --xi-bg: #0c0f12;
+  --xi-surface: #151921;
+  --xi-surface-2: #1d232d;
+  --xi-border: #2a313d;
+  --xi-border-light: #202630;
+  --xi-text: #eef2f7;
+  --xi-text-2: #a5b0c0;
+  --xi-text-3: #6e7786;
+  --xi-primary-soft: rgba(99, 102, 241, 0.16);
+  --xi-danger-soft: rgba(239, 68, 68, 0.16);
+  --xi-success-soft: rgba(16, 185, 129, 0.16);
+  --xi-warning-soft: rgba(245, 158, 11, 0.16);
+  --xi-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+  --xi-shadow-lg: 0 12px 36px rgba(0, 0, 0, 0.55);
+  background-color: var(--xi-bg);
+  color: var(--xi-text);
+}
+
+.xi-page {
+  min-height: 100vh;
+  background-color: var(--xi-bg);
+  color: var(--xi-text);
+  box-sizing: border-box;
+}
+
+.xi-card {
+  background-color: var(--xi-surface);
+  border: 1px solid var(--xi-border);
+  border-radius: 20rpx;
+  box-shadow: var(--xi-shadow);
+}
+
+.xi-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  height: 76rpx;
+  padding: 0 28rpx;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  border: 1px solid var(--xi-border);
+  background-color: var(--xi-surface);
+  color: var(--xi-text);
+  box-sizing: border-box;
+}
+
+.xi-btn-primary {
+  background: var(--xi-gradient);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.xi-btn-danger {
+  background-color: var(--xi-danger-soft);
+  color: var(--xi-danger);
+  border-color: rgba(239, 68, 68, 0.25);
+}
+
+.xi-btn-sm {
+  height: 58rpx;
+  padding: 0 20rpx;
+  font-size: 24rpx;
+  border-radius: 12rpx;
+}
+
+.xi-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4rpx 14rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+  background-color: var(--xi-primary-soft);
+  color: var(--xi-primary);
+}
+
+.xi-tag-success {
+  background-color: var(--xi-success-soft);
+  color: var(--xi-success);
+}
+
+.xi-tag-warning {
+  background-color: var(--xi-warning-soft);
+  color: var(--xi-warning);
+}
+
+.xi-tag-danger {
+  background-color: var(--xi-danger-soft);
+  color: var(--xi-danger);
+}
+
+.xi-tag-muted {
+  background-color: var(--xi-surface-2);
+  color: var(--xi-text-2);
+}
+
+.xi-input {
+  width: 100%;
+  height: 80rpx;
+  padding: 0 22rpx;
+  background-color: var(--xi-surface-2);
+  border: 1px solid var(--xi-border);
+  border-radius: 16rpx;
+  color: var(--xi-text);
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+
+.xi-textarea {
+  width: 100%;
+  min-height: 160rpx;
+  padding: 18rpx 22rpx;
+  background-color: var(--xi-surface-2);
+  border: 1px solid var(--xi-border);
+  border-radius: 16rpx;
+  color: var(--xi-text);
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+
+.xi-empty {
+  padding: 120rpx 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16rpx;
+  color: var(--xi-text-3);
+}
+
+.xi-fab {
+  position: fixed;
+  right: 32rpx;
+  bottom: 132rpx;
+  width: 104rpx;
+  height: 104rpx;
+  border-radius: 999rpx;
+  background: var(--xi-gradient);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44rpx;
+  font-weight: 700;
+  box-shadow: 0 12rpx 28rpx rgba(99, 102, 241, 0.38);
+  z-index: 40;
+}
+
+.xi-modal-mask {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.5);
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32rpx;
+  box-sizing: border-box;
+}
+
+.xi-modal-card {
+  width: 100%;
+  max-width: 680rpx;
+  max-height: 84vh;
+  background-color: var(--xi-surface);
+  border: 1px solid var(--xi-border);
+  border-radius: 24rpx;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--xi-shadow-lg);
+}
+
+.xi-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26rpx 30rpx;
+  border-bottom: 1px solid var(--xi-border-light);
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.xi-modal-body {
+  padding: 26rpx 30rpx;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.xi-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16rpx;
+  padding: 20rpx 30rpx;
+  border-top: 1px solid var(--xi-border-light);
+}
+
+.xi-safe-bottom {
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+}

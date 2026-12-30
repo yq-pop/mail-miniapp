@@ -1,0 +1,42 @@
+{
+  "name": "mail-miniapp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cloud Mail uni-app Vue 3 原生微信小程序 & H5 客户端，直连 Cloudflare Worker 后端",
+  "scripts": {
+    "dev:h5": "uni",
+    "dev:mp-weixin": "uni -p mp-weixin",
+    "build:h5": "uni build",
+    "build:mp-weixin": "uni build -p mp-weixin",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@dcloudio/uni-app": "3.0.0-alpha-5040120261223001",
+    "@dcloudio/uni-components": "3.0.0-alpha-5040120261223001",
+    "@dcloudio/uni-h5": "3.0.0-alpha-5040120261223001",
+    "@dcloudio/uni-mp-weixin": "3.0.0-alpha-5040120261223001",
+    "dayjs": "^1.11.13",
+    "mp-html": "^2.5.3",
+    "pinia": "^2.2.6",
+    "vue": "3.4.21",
+    "vue-i18n": "^9.14.1"
+  },
+  "devDependencies": {
+    "@dcloudio/types": "^3.4.31",
+    "@dcloudio/uni-automator": "3.0.0-alpha-5040120261223001",
+    "@dcloudio/uni-cli-shared": "3.0.0-alpha-5040120261223001",
+    "@dcloudio/vite-plugin-uni": "3.0.0-alpha-5040120261223001",
+    "sass": "^1.77.8",
+    "vite": "5.2.8",
+    "vitest": "^2.1.8"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "vue-demi",
+      "@parcel/watcher",
+      "core-js",
+      "core-js-pure"
+    ]
+  }
+}

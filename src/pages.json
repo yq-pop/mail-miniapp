@@ -1,0 +1,167 @@
+{
+  "pages": [
+    {
+      "path": "pages/inbox/index",
+      "style": {
+        "navigationBarTitleText": "收件箱",
+        "enablePullDownRefresh": true,
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/login/index",
+      "style": {
+        "navigationBarTitleText": "登录",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/detail/index",
+      "style": {
+        "navigationBarTitleText": "邮件详情",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/compose/index",
+      "style": {
+        "navigationBarTitleText": "撰写邮件",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/star/index",
+      "style": {
+        "navigationBarTitleText": "星标邮件",
+        "enablePullDownRefresh": true,
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/sent/index",
+      "style": {
+        "navigationBarTitleText": "已发送",
+        "enablePullDownRefresh": true,
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/draft/index",
+      "style": {
+        "navigationBarTitleText": "草稿箱",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/accounts/index",
+      "style": {
+        "navigationBarTitleText": "邮箱账号",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/settings/index",
+      "style": {
+        "navigationBarTitleText": "个人设置",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/more/index",
+      "style": {
+        "navigationBarTitleText": "工作台",
+        "navigationStyle": "custom"
+      }
+    }
+  ],
+  "subPackages": [
+    {
+      "root": "pkg-admin",
+      "pages": [
+        {
+          "path": "all-email/index",
+          "style": {
+            "navigationBarTitleText": "全部邮件",
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "users/index",
+          "style": {
+            "navigationBarTitleText": "用户列表",
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "roles/index",
+          "style": {
+            "navigationBarTitleText": "权限控制",
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "reg-key/index",
+          "style": {
+            "navigationBarTitleText": "注册密钥",
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "sys-setting/index",
+          "style": {
+            "navigationBarTitleText": "系统设置",
+            "navigationStyle": "custom"
+          }
+        }
+      ]
+    },
+    {
+      "root": "pkg-analysis",
+      "pages": [
+        {
+          "path": "analysis/index",
+          "style": {
+            "navigationBarTitleText": "数据分析",
+            "navigationStyle": "custom"
+          }
+        }
+      ]
+    }
+  ],
+  "preloadRule": {
+    "pages/more/index": {
+      "network": "all",
+      "packages": ["pkg-admin", "pkg-analysis"]
+    }
+  },
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "ZF Mail",
+    "navigationBarBackgroundColor": "#fafaf8",
+    "backgroundColor": "#fafaf8"
+  },
+  "tabBar": {
+    "color": "#7c8492",
+    "selectedColor": "#6366f1",
+    "borderStyle": "black",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/inbox/index",
+        "text": "收件箱"
+      },
+      {
+        "pagePath": "pages/star/index",
+        "text": "星标"
+      },
+      {
+        "pagePath": "pages/sent/index",
+        "text": "已发送"
+      },
+      {
+        "pagePath": "pages/more/index",
+        "text": "更多"
+      }
+    ]
+  }
+}
