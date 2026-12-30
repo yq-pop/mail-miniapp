@@ -6,18 +6,22 @@ import { useAccountStore } from '@/stores/account.js'
 let bootingPromise = null
 
 export async function ensureAppReady({ requireAuth = true } = {}) {
-  const settingStore = useSettingStore()
-  if (!settingStore.loaded) {
-    await settingStore.loadWebsiteConfig()
-  }
-
   const token = getStorage('token', '')
   if (!token) {
     if (requireAuth) {
       uni.reLaunch({ url: '/pages/login/index' })
       return false
     }
+    const settingStore = useSettingStore()
+    if (!settingStore.loaded) {
+      settingStore.loadWebsiteConfig()
+    }
     return true
+  }
+
+  const settingStore = useSettingStore()
+  if (!settingStore.loaded) {
+    await settingStore.loadWebsiteConfig()
   }
 
   const userStore = useUserStore()

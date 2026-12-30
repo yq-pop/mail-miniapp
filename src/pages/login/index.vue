@@ -493,7 +493,7 @@ async function saveServerOrigin() {
   }
   currentApiOrigin.value = getApiOrigin()
   showServerModal.value = false
-  await settingStore.loadWebsiteConfig()
+  await settingStore.loadWebsiteConfig(true)
   showToast('节点已更新', 'success')
 }
 </script>

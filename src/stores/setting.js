@@ -10,6 +10,8 @@ import {
 } from '@/utils/appearance.js'
 import { setDayLocale } from '@/utils/day.js'
 
+let configLoadingPromise = null
+
 export const useSettingStore = defineStore('setting', {
   state: () => ({
     domainList: [],
@@ -43,30 +45,37 @@ export const useSettingStore = defineStore('setting', {
       state.personalColorTheme || normalizeColorTheme(state.settings?.colorTheme),
   },
   actions: {
-    async loadWebsiteConfig() {
-      try {
-        const data = await websiteConfig()
-        if (data) {
-          this.settings = {
-            ...this.settings,
-            ...data,
-            colorTheme: normalizeColorTheme(data.colorTheme),
-            layoutMode: normalizeLayoutMode(data.layoutMode),
-            loginTemplate: normalizeLoginTemplate(data.loginTemplate),
+    async loadWebsiteConfig(force = false) {
+      if (this.loaded && !force) return this.settings
+      if (configLoadingPromise) return configLoadingPromise
+      configLoadingPromise = websiteConfig()
+        .then((data) => {
+          if (data) {
+            this.settings = {
+              ...this.settings,
+              ...data,
+              colorTheme: normalizeColorTheme(data.colorTheme),
+              layoutMode: normalizeLayoutMode(data.layoutMode),
+              loginTemplate: normalizeLoginTemplate(data.loginTemplate),
+            }
+            this.domainList = Array.isArray(data.domainList) ? data.domainList : []
+            this.loaded = true
+            // #ifdef H5
+            if (typeof document !== 'undefined' && data.title) {
+              document.title = data.title
+            }
+            // #endif
           }
-          this.domainList = Array.isArray(data.domainList) ? data.domainList : []
-          this.loaded = true
-          // #ifdef H5
-          if (typeof document !== 'undefined' && data.title) {
-            document.title = data.title
-          }
-          // #endif
-        }
-        return data
-      } catch (e) {
-        console.error('[setting] loadWebsiteConfig failed', e)
-        return null
-      }
+          return data
+        })
+        .catch((e) => {
+          console.error('[setting] loadWebsiteConfig failed', e)
+          return null
+        })
+        .finally(() => {
+          configLoadingPromise = null
+        })
+      return configLoadingPromise
     },
     setLang(nextLang) {
       const val = nextLang === 'en' ? 'en' : 'zh'
