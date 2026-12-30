@@ -38,6 +38,12 @@ mail-miniapp/
 └── tests/                   # Vitest 单元测试
 ```
 
+## 线上部署与预览
+
+- **线上 H5 预览（dede 节点）**：[https://mail-app.zf.do](https://mail-app.zf.do)
+- **后端 Cloudflare Worker**：`https://mail.popyq.com`（由 Nginx 同源反代 `/api`、`/realtime`、`/proxy`、`/attachments`、`/static`、`/oss`，小程序端直连 `https://mail.popyq.com` 与 `wss://mail.popyq.com`）
+- **GitHub 仓库**：[https://github.com/yq-pop/mail-miniapp](https://github.com/yq-pop/mail-miniapp)
+
 ## 快速开发与构建
 
 ```bash
